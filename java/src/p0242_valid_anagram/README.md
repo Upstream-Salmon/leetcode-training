@@ -22,3 +22,28 @@ This implementation utilizes a `HashMap` to count character frequencies, ensurin
 * **Unicode Readiness**: Using a Map over a fixed-size array demonstrates a scalable design mindset suitable for global applications. / 固定長配列ではなくMapを選択することで、多言語対応を意識した拡張性の高い設計思想を提示できた。
 * **Early Failure Detection**: Immediate validation during the second pass improves the average-case performance. / 2パス目の走査中に即座に不一致を検知する手法により、平均的な実行時間を短縮できる。
 * **Java Collection API**: Mastering `getOrDefault()` simplifies frequency tracking logic and enhances code readability. / `getOrDefault()` を使いこなすことで、頻度追跡ロジックを簡素化し、可読性を向上させることができた。
+
+---
+## V2: Array-based Optimization & Type Safety (Update: 2026-04-05)
+
+### Discussion / 解法の変遷
+**English / 英語**
+In the second iteration, I evolved the solution from a `HashMap` to a **fixed-size integer array (`int[26]`)**. While `HashMap` is versatile for any character set (Unicode), an array is significantly faster and more memory-efficient when the input is restricted to lowercase English letters ('a'-'z'). 
+
+I also addressed a subtle but critical Java-specific issue: **Unboxing and NullPointerExceptions**. When comparing a `Character` or `Integer` object from a Map with a primitive `int`, Java performs auto-unboxing. If the Map returns `null`, it leads to an NPE. Using a primitive `int[]` array completely eliminates this risk and improves null safety.
+
+**Japanese / 日本語**
+2周目の挑戦では、`HashMap` を用いた汎用的な解法から、**固定長配列（`int[26]`）** を用いた最適化解法へと進化させた。`HashMap` は Unicode 等の多様な文字セットに対応できる拡張性があるが、入力が英小文字に限られる場合は、配列の方がメモリ効率・実行速度ともに圧倒的に優れている。
+
+また、Java 特有の重要な注意点である **「アンボクシングと NullPointerException」** の問題も考慮した。Map から取得した `Integer`（オブジェクト）と `int`（プリミティブ）を比較する際、Map が `null` を返すとアンボクシング時に NPE が発生する。プリミティブ型の `int[]` を採用することで、このリスクを構造的に排除し、より堅牢なコードを実現した。
+
+### Complexity Analysis / 計算量分析
+| Type | Complexity | Description |
+| :--- | :--- | :--- |
+| **Time Complexity** | $O(n)$ | We traverse both strings `s` and `t` once. Accessing an array index is $O(1)$. |
+| **Space Complexity** | $O(1)$ | We use a fixed-size array of length 26, which does not grow with the input size $n$. |
+
+### Key Learnings / 学んだポイント
+- **Memory Optimization**: `s.charAt(i)` を使用することで、`s.toCharArray()` による一時的な配列作成を避け、メモリ消費を $O(n)$ から $O(1)$（追加分）に抑えた。
+- **Primitive Efficiency**: プリミティブ型の配列は、オブジェクトのオーバーヘッドがなく、CPU キャッシュの恩恵を受けやすいため、Big Tech の高負荷システムにおいて極めて有効な最適化手法である。
+- **Auto-unboxing Pitfalls**: ラッパークラス（`Integer`）とプリミティブ（`int`）の比較演算における `null` の挙動について深い理解を得た。
