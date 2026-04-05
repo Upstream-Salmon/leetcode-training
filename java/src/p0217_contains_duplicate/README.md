@@ -46,3 +46,21 @@ Javaの `Set` インターフェースが持つ「重複を許さない」とい
 ## 実行環境
 - **言語:** Java 17
 - **ライブラリ:** Java Standard Library (java.util)
+
+---
+## V2: Optimized HashSet Approach (Update: 2026-04-05)
+
+### Discussion / 解法の変遷
+**English / 英語**
+In this second iteration, I optimized the duplicate check by directly using the return value of `HashSet.add()`. This approach is more efficient than calling `contains()` followed by `add()`, as it performs the hash calculation and existence check in a single atomic operation.
+
+**Japanese / 日本語**
+2周目の挑戦では、`HashSet.add()` の戻り値を直接利用することで重複チェックを最適化した。`contains()` で確認してから `add()` するよりも、ハッシュ計算と存在確認を1回のアトミックな操作で完結できるため、より効率的である。
+
+### Complexity Analysis / 計算量分析
+- **Time Complexity**: $O(n)$
+- **Space Complexity**: $O(n)$
+
+### Key Learnings / 学んだポイント
+- **Utilizing Method Return Values**: `add()` が `false` を返すという仕様を利用し、コードの簡潔さと実行効率を両立させた。
+- **Early Exit Strategy**: 重複を発見した瞬間に処理を打ち切ることで、平均的な実行時間を短縮した。
