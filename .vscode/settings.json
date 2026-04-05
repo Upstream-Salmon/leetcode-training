@@ -1,4 +1,7 @@
 {
+    "java.project.sourcePaths": [
+        "java/src"
+    ],
     // --- 基本設定 ---
     "java.format.settings.url": "https://raw.githubusercontent.com/google/styleguide/gh-pages/eclipse-java-google-style.xml",
     "editor.formatOnSave": true, // 保存時に自動整形（Googleスタイル推奨）
