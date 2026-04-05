@@ -19,3 +19,22 @@ HashMap を活用することで、時間計算量を線形（Linear Time）に�
 ## Key Learnings / 学んだこと
 * **Trade-off between Time and Space**: Sacrificing space complexity ($O(n)$) to achieve optimal time complexity ($O(n)$) is a fundamental pattern in interviews. / 空間計算量を犠牲にして最高速度の時間計算量を得るという、面接における最も基本的なトレードオフのパターンを学びました。
 * **One-Pass Hash Table**: Learning that we can check for the complement and populate the map in a single loop, rather than two separate passes, further optimizes the constant factor of the algorithm. / 補数のチェックと Map への登録を一つのループ内で行う「1パス解法」により、アルゴリズムの定数倍の効率をさらに高められることを理解しました。
+
+
+---
+## V2: One-Pass Optimization (Update: 2026-04-05)
+
+### Discussion / 解法の変遷
+**English / 英語**
+In the second iteration, I refactored the code into a **One-Pass HashMap** approach. Instead of building the map first and then searching, we check for the `complement` while iterating. This ensures we never use the same element twice and improves the constant time factor by completing the task in a single traversal.
+
+**Japanese / 日本語**
+2周目の挑戦では、**1パス（One-Pass）HashMap** 法にリファクタリングした。Mapを先に作ってから検索するのではなく、走査しながら同時に `complement`（相方）を探す手法。これにより、同じ要素を2回使うミスを構造的に防ぎつつ、ループ回数を1回に抑えて定数時間の効率を向上させた。
+
+### Complexity Analysis / 計算量分析
+- **Time Complexity**: $O(n)$ (Single pass)
+- **Space Complexity**: $O(n)$ (Worst case if no pair is found until the end)
+
+### Key Learnings / 学んだポイント
+- **1-Pass Efficiency**: 挿入と検索を同時に行うことで、コードがより簡潔かつ高速になる。
+- **HashMap Pre-allocation**: `new HashMap<>(nums.length)` により、内部での再ハッシュ（リサイズ）を抑制し、大規模データへの耐性を高めた。
