@@ -14,6 +14,7 @@ public class SolutionBucketSort {
         for (int num : nums) {
             countMap.put(num, countMap.getOrDefault(num, 0) + 1);
         }
+        @SuppressWarnings("unchecked")
         List<Integer>[] bucket = new List[nums.length + 1];
         for (int key : countMap.keySet()) {
             int frequency = countMap.get(key);
