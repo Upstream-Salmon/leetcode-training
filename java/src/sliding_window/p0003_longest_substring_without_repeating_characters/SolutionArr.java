@@ -1,4 +1,4 @@
-package sliding_window.p_0003_longest_substring_without_repeating_characters;
+package sliding_window.p0003_longest_substring_without_repeating_characters;
 
 public class SolutionArr {
     public int lengthOfLongestSubstring(String s) {
