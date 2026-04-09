@@ -1,4 +1,4 @@
-package two_pointers.p283_move_zeroes;
+package two_pointers.p0283_move_zeroes;
 
 import java.util.Arrays;
 
