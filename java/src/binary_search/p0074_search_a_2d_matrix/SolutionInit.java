@@ -9,8 +9,8 @@ public class SolutionInit {
         int right = total - 1;
         while (left <= right) {
             int mid = left + (right - left) / 2;
-            int row = mid % n;
-            int col = mid / n;
+            int col = mid % n;
+            int row = mid / n;
             if (matrix[row][col] == target) {
                 return true;
             } else if (matrix[row][col] < target) {
