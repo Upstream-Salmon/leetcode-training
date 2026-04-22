@@ -8,6 +8,7 @@
 
 import java.util.*;
 
+@SuppressWarnings("unchecked")
 class Solution {
     public int[] topKFrequent(int[] nums, int k) {
         if (nums == null || nums.length == 0)
