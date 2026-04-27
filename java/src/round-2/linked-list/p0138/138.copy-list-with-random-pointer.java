@@ -1,5 +1,4 @@
 /*
-/*
  * @lc app=leetcode id=138 lang=java
  *
  * [138] Copy List with Random Pointer
@@ -21,25 +20,38 @@ class Node {
 }
 */
 
-import java.util.*;
-
 class Solution {
     public Node copyRandomList(Node head) {
         if (head == null)
             return null;
-        Map<Node, Node> map = new HashMap<>();
         Node curr = head;
         while (curr != null) {
-            map.put(curr, new Node(curr.val));
-            curr = curr.next;
+            Node next = curr.next;
+            Node copyNode = new Node(curr.val);
+            curr.next = copyNode;
+            copyNode.next = next;
+            curr = next;
         }
+
         curr = head;
         while (curr != null) {
-            map.get(curr).next = map.get(curr.next);
-            map.get(curr).random = map.get(curr.random);
-            curr = curr.next;
+            if (curr.random != null)
+                curr.next.random = curr.random.next;
+            curr = curr.next.next;
         }
-        return map.get(head);
+
+        curr = head;
+        Node dummy = new Node(0);
+        Node copyCurr = dummy;
+        while (curr != null) {
+            Node copyNode = curr.next;
+            Node nextOrigin = copyNode.next;
+            copyCurr.next = copyNode;
+            copyCurr = copyNode;
+            curr.next = nextOrigin;
+            curr = nextOrigin;
+        }
+        return dummy.next;
     }
 }
 // @lc code=end
