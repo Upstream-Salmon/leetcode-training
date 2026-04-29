@@ -1,3 +1,4 @@
+package tree.p0226;
 /*
  * @lc app=leetcode id=226 lang=java
  *
@@ -7,6 +8,7 @@
 // @lc code=start
 
 import java.util.*;
+import tree.TreeNode;
 
 /**
  * Definition for a binary tree node.
