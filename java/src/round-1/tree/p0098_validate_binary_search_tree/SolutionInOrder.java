@@ -1,6 +1,6 @@
 package tree.p0098_validate_binary_search_tree;
 
-import tree.TreeNode;
+import tree.*;
 
 public class SolutionInOrder {
     private long prev = Long.MIN_VALUE;

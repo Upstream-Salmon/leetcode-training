@@ -4,7 +4,7 @@ import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Queue;
-import tree.TreeNode;
+import tree.*;
 
 public class SolutionInit {
     public List<Integer> rightSideView(TreeNode root) {

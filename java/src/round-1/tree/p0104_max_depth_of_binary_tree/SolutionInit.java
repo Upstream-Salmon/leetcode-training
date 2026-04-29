@@ -1,6 +1,6 @@
 package tree.p0104_max_depth_of_binary_tree;
 
-import tree.TreeNode;
+import tree.*;
 
 public class SolutionInit {
     public int maxDepth(TreeNode root) {

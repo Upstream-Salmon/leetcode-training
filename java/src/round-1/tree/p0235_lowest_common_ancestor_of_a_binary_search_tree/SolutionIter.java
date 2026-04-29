@@ -1,6 +1,6 @@
 package tree.p0235_lowest_common_ancestor_of_a_binary_search_tree;
 
-import tree.TreeNode;
+import tree.*;
 
 public class SolutionIter {
     public TreeNode lowestCommonAncestor(TreeNode root, TreeNode p, TreeNode q) {
