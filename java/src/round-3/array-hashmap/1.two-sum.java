@@ -6,20 +6,20 @@
 
 // @lc code=start
 
-import java.util.HashMap;
+import java.util.*;
 
 class Solution {
     public int[] twoSum(int[] nums, int target) {
         if (nums == null || nums.length < 2)
             return new int[0];
-        Map<Integer, Integer> map = new HashMap<>();
+        Map<Integer, Integer> map = new HashMap<>(nums.length);
         for (int i = 0; i < nums.length; i++) {
             int complement = target - nums[i];
             if (map.containsKey(complement))
                 return new int[] {i, map.get(complement)};
             map.put(nums[i], i);
         }
-        return new int[0];
+        throw new IllegalArgumentException();
     }
 }
 // @lc code=end
