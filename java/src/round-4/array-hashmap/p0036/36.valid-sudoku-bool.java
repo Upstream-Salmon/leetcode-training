@@ -12,7 +12,7 @@ class Solution {
         if (board == null || board.length != BOARD_SIZE || board[0].length != BOARD_SIZE)
             return false;
 
-        boolean[][] raws = new boolean[BOARD_SIZE][BOARD_SIZE];
+        boolean[][] rows = new boolean[BOARD_SIZE][BOARD_SIZE];
         boolean[][] cols = new boolean[BOARD_SIZE][BOARD_SIZE];
         boolean[][] boxes = new boolean[BOARD_SIZE][BOARD_SIZE];
 
@@ -22,9 +22,9 @@ class Solution {
                     continue;
                 int val = board[i][j] - '1';
                 int boxIdx = (i / 3) * 3 + j / 3;
-                if (raws[i][val] || cols[j][val] || boxes[boxIdx][val])
+                if (rows[i][val] || cols[j][val] || boxes[boxIdx][val])
                     return false;
-                raws[i][val] = true;
+                rows[i][val] = true;
                 cols[j][val] = true;
                 boxes[boxIdx][val] = true;
             }
