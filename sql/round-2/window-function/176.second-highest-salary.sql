@@ -13,7 +13,7 @@ WITH EmployeeWithRnk AS (
     FROM
         Employee
 )
-SELECT DISTINCT
+SELECT
     MAX(salary) AS SecondHighestSalary
 FROM
     EmployeeWithRnk
